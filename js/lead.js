@@ -30,6 +30,7 @@
   // Lead payload, otherwise the event says "Lead" but not which ad made it.
   // Fixed keys + get(): compatible with older Android WebViews.
   var TRACKING_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var STORAGE_KEY = 'tt18_tracking_v1';
 
   function trackingParams() {
     var out = {};
@@ -39,6 +40,15 @@
         var value = here.get(key);
         if (value) out[key] = value;
       });
+      if (Object.keys(out).length) {
+        window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(out));
+      } else {
+        var raw = window.sessionStorage.getItem(STORAGE_KEY);
+        var stored = raw ? JSON.parse(raw) || {} : {};
+        TRACKING_KEYS.forEach(function (key) {
+          if (stored[key]) out[key] = stored[key];
+        });
+      }
     } catch (e) { /* ignore */ }
     return out;
   }
