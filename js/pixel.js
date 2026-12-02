@@ -9,8 +9,8 @@
 
   function pageName() {
     return document.documentElement.getAttribute('data-page') === 'download'
-      ? 'TikTok 18+ — Download page'
-      : 'TikTok 18+ — Landing';
+      ? 'Mobile App — Download page'
+      : 'Mobile App — Landing';
   }
 
   function pixelFromUrl(cfg) {
@@ -66,7 +66,7 @@
     window.fbq('track', 'PageView');
     window.fbq('track', 'ViewContent', {
       content_name: pageName(),
-      content_category: 'entertainment_app',
+      content_category: 'mobile_app',
       content_type: 'product'
     });
 

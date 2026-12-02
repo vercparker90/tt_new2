@@ -111,7 +111,6 @@
 
   function setMeta() {
     var values = {
-      '[data-app-name]': CFG.appName || 'TikTok 18+',
       '[data-app-version]': 'v' + (CFG.appVersion || '1.7.3'),
       '[data-app-size]': CFG.appSize || '8.31 MB',
       '[data-app-android]': CFG.minAndroid || 'Android 11+'
@@ -121,6 +120,13 @@
       var el = $(sel);
       if (el) el.textContent = values[sel];
     });
+
+    // Keep the visible name in the page markup; do not expose it in config.js.
+    var appName = String(CFG.appName || '').trim();
+    if (appName) {
+      var nameEl = $('[data-app-name]');
+      if (nameEl) nameEl.textContent = appName;
+    }
 
     var note = $('#apk-note');
     if (note) {

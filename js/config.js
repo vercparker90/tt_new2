@@ -24,7 +24,6 @@ window.APP_CONFIG = {
   allowedPixelIds: [],
 
   /* App facts shown in the get.html card and button note. */
-  appName: "APK",
   appVersion: "1.7.3",
   appSize: "8.31 MB",
   minAndroid: "Android 11+",
@@ -33,8 +32,8 @@ window.APP_CONFIG = {
   leadEvent: {
     name: "Lead",
     params: {
-      content_name: "Android APK",
-      content_category: "download",
+      content_name: "Mobile App — APK Download",
+      content_category: "mobile_app",
       content_type: "product"
     },
     value: 0,
