@@ -24,7 +24,7 @@ window.APP_CONFIG = {
   allowedPixelIds: [],
 
   /* App facts shown in the get.html card and button note. */
-  appName: "TikTok 18+",
+  appName: "APK",
   appVersion: "1.7.3",
   appSize: "8.31 MB",
   minAndroid: "Android 11+",
