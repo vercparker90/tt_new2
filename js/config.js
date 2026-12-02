@@ -33,7 +33,7 @@ window.APP_CONFIG = {
   leadEvent: {
     name: "Lead",
     params: {
-      content_name: "TikTok 18+ — Android APK",
+      content_name: "Android APK",
       content_category: "download",
       content_type: "product"
     },
