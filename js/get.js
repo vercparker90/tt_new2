@@ -124,7 +124,8 @@
 
     var note = $('#apk-note');
     if (note) {
-      note.textContent = 'APK file · ' + values['[data-app-size]'] + ' · ' + values['[data-app-version]'];
+      var label = /^it/i.test(document.documentElement.lang || '') ? 'File APK' : 'APK file';
+      note.textContent = label + ' · ' + values['[data-app-size]'] + ' · ' + values['[data-app-version]'];
     }
   }
 
@@ -150,7 +151,11 @@
       link.addEventListener('click', function (e) {
         if (isPlaceholder(apkUrl)) {
           e.preventDefault();
-          if (note) note.textContent = 'APK link is not configured yet (js/config.js → apkUrl).';
+          if (note) {
+            note.textContent = /^it/i.test(document.documentElement.lang || '')
+              ? 'Link APK non ancora configurato (js/config.js → apkUrl).'
+              : 'APK link is not configured yet (js/config.js → apkUrl).';
+          }
           console.info('[TT18 get] apkUrl is a placeholder; download blocked.');
           return;
         }
@@ -180,7 +185,9 @@
     if (hint && inApp.ios) {
       var p = hint.querySelector('p');
       if (p) {
-        p.textContent = 'The app is Android-only. Open this page in the browser of an Android phone, then tap Download APK again.';
+        p.textContent = /^it/i.test(document.documentElement.lang || '')
+          ? 'L\'app è solo per Android. Apri questa pagina nel browser di un telefono Android, poi tocca di nuovo «Scarica APK».'
+          : 'The app is Android-only. Open this page in the browser of an Android phone, then tap Download APK again.';
       }
     }
 
